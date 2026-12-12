@@ -23,7 +23,10 @@ claude plugin install remote-device-hub@easelian-rdh --scope user
 ```
 
 Restart Claude Code, confirm the plugin is enabled in `/plugin`, then select its
-Remote Device Hub entry in `/mcp` and complete OAuth sign-in. For a single-session
+`plugin:remote-device-hub:remote-device-hub` entry in `/mcp` and complete OAuth
+sign-in. Check the local plugin separately from any claude.ai Connector.
+
+For a single-session
 trial, run `claude --plugin-dir ./plugins/remote-device-hub` from the repository
 root instead. The local marketplace and single-session methods are alternatives.
 

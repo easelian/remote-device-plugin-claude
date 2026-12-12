@@ -11,8 +11,9 @@ This repository provides two ways to use the same service:
 | [Plugin](plugins/remote-device-hub/README.md) | MCP connection configuration and an operating skill | Install in Claude Code, or upload to claude.ai or Cowork; instructions are below |
 | [Connector](connector/README.md) | Connection, authentication, and tool documentation | Add the MCP URL in Claude's connector settings and authorize access |
 
-Both use `https://rdh.easelian.com/mcp`, so an account that has the Connector
-and the plugin sees one set of tools. The plugin adds the operating skill; the
+Both use `https://rdh.easelian.com/mcp`. Claude Code can show the claude.ai
+Connector and the local plugin separately. Each can have its own authorization
+status and RDH account. The plugin adds the operating skill. The
 Connector alone supplies only the tools. The installable plugin is in
 `plugins/remote-device-hub/`. The server implementation is maintained separately.
 
@@ -48,8 +49,12 @@ claude plugin install remote-device-hub@easelian-rdh --scope user
 With access to the GitHub repository, add the marketplace as
 `easelian/remote-device-plugin-claude` in place of the local path.
 
-Restart Claude Code, confirm the plugin is enabled in `/plugin`, then select its
-Remote Device Hub entry in `/mcp` and complete OAuth sign-in.
+Restart Claude Code and confirm the plugin is enabled in `/plugin`. In `/mcp`,
+select `plugin:remote-device-hub:remote-device-hub` under **Plugin MCPs** and
+complete OAuth sign-in. A connected claude.ai entry does not confirm that the
+local plugin is authorized. If the browser flow expires, choose **Authenticate**
+again and complete the new request. Check the plugin entry in `claude mcp list`
+and verify that your test calls use the intended connection.
 
 For a single-session trial, use this command instead:
 
