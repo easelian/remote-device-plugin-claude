@@ -14,10 +14,9 @@ Sign in at [RDH](https://rdh.easelian.com/), install the Agent using the service
 installation instructions, and approve pairing under the same account. RDH
 supports Linux, macOS, and Windows Agents. Individual features depend on the
 Agent version, host environment, account access, and configured permissions.
-Browser tools are off by default: RDH lists them only after the account
-owner turns on **Allow AI to use the browser** in RDH account settings, and the
-device's own browser policy still applies. Turning the setting off removes them
-again.
+Browser access is off by default for each device. Only the owner with active Pro can use it. One-time and auto-renewing Pro purchases both qualify. Credits alone do not. Shared members cannot use the device browser.
+
+Open [Devices](https://rdh.easelian.com/devices), select your device and turn on **Allow remote browser access on this device** under **Device overview**. The Agent must support the browser and allow it locally. Refresh the tool list or reconnect after a change.
 
 Claude must allow remote connectors for your account and organization. Keep a
 small, non-sensitive sample file on an authorized device for the first read.

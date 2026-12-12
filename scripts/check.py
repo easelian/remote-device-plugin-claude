@@ -31,6 +31,11 @@ def check_source(root, files):
                 f"Package paths must use English: {relative}")
         if relative.suffix != ".png":
             body = source.read_text(encoding="utf-8")
+            # Only the device browser guide ships parallel English and Chinese instructions.
+            if relative.as_posix() == "plugins/remote-device-hub/skills/remote-device-operations/references/browser.md":
+                require("active Pro" in body and "\u6709\u6548 Pro" in body and "https://rdh.easelian.com/devices" in body,
+                        "The device browser guide requires both languages and the Devices link")
+                continue
             require(not HAN_CHARACTERS.search(body),
                     f"Repository text must use English: {relative}")
         if relative.suffix == ".json":

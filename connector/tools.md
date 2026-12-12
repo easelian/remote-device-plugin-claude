@@ -40,10 +40,10 @@ does not include a general delete-file tool.
 
 ## Browser boundaries
 
-Browser tools are off by default and are not listed until the account owner
-turns on **Allow AI to use the browser** in RDH account settings. Turning it off
-removes them again; reconnect or refresh the tool list after a change. Browser
-operations also require an enabled, usable Agent browser.
+Browser access is off by default for each device. Only the owner with active Pro can use it. One-time and auto-renewing Pro purchases both qualify. Credits alone do not. Shared members cannot use the device browser.
+
+Open [Devices](https://rdh.easelian.com/devices), select your device and turn on **Allow remote browser access on this device** under **Device overview**. The Agent must support the browser and allow it locally. Refresh the tool list or reconnect after a change.
+
 An `open` step in `browser_do` starts an isolated temporary browser session when
 needed. Name controls by their label and read the page when you need more
 context. Screenshots can include sensitive page data. For login or another
