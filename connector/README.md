@@ -2,11 +2,11 @@
 
 Connect Claude to devices you own or are authorized to administer through
 Easelian Remote Device Hub (RDH). The remote MCP service supplies device discovery,
-file operations, managed processes, and, when the account owner turns them on,
-browser tools. The companion
-[Plugin](../plugins/remote-device-hub/README.md) adds operating instructions for
-the same service. Its MCP configuration uses the same URL as this Connector, so
-an account that has both sees one set of tools.
+file operations, managed processes and browser tools.
+The companion [Plugin](../plugins/remote-device-hub/README.md) adds operating
+instructions for the same service. Claude Code can show the cloud Connector and
+the local plugin as separate entries. Check the authorization status of the
+entry you intend to use in `/mcp`.
 
 ## Before connecting
 
