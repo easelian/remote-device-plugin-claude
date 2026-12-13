@@ -30,7 +30,8 @@ small, non-sensitive sample file on an authorized device for the first read.
 5. Select a returned device, ask for its roots and permissions, then read the
    sample file using the root and relative path you chose.
 
-An empty device list is a valid result: check the RDH account and Agent pairing.
+A partial list (`complete: false`) can be empty. For a complete empty list,
+check the selected RDH account, sharing invitations and Agent pairing.
 An offline device or disabled capability is not permission to switch targets or
 enable access. The first successful read establishes that particular account,
 device, and operation; it does not validate every tool.

@@ -72,7 +72,8 @@ Start with this request:
 /remote-device-hub:remote-device-operations List my authorized remote devices.
 ```
 
-An empty device list is a valid result. After selecting a device, ask for its
+A partial device list can be empty. Check `complete` and `connection_status`.
+After selecting an online device, ask for its
 roots, permissions, and capabilities through `device_info` before starting a task.
 
 ### claude.ai and Cowork
@@ -137,3 +138,9 @@ resource URLs, and client callbacks for that service. Keep bearer tokens out of
 configuration files.
 
 License: Apache-2.0. See [LICENSE](LICENSE).
+
+## Skill maintenance
+
+Edit the shared skill and host instructions in the Server repository under
+`skills/`. Run `python3 scripts/sync_plugin_skills.py --write --target claude`
+there to update this copy. Use `--check` in place of `--write` to verify it.
