@@ -24,6 +24,16 @@ account authorization or device permissions.
 | Recover an operation | `prepare_operation`, `get_operation_status`, `list_operations`, `get_call_status`, `list_calls` | Reserve an ID when needed before dispatch. The Server automatically reserves one for `browser_do` |
 | Check account allowance | `get_billing_status` | Read entitlement and quota information; no checkout or payment operation |
 
+## Availability and sharing
+
+Check `complete` and `unavailable_cells` before interpreting a missing device.
+`connection_status: "unknown"` means the current state is unconfirmed. Older
+servers may provide only `online`. On an online device, `agent_version` is the
+reported release and `online_update_status` describes console support only.
+A shared `readonly` member can read and search. An `operator` may also write
+and run commands within Agent policy. Members manage only their own jobs
+under the current grant.
+
 ## File and process boundaries
 
 File paths are relative to the named roots returned by the device. A bounded
@@ -44,8 +54,12 @@ Browser access is off by default for each device. Only the owner with active Pro
 
 Open [Devices](https://rdh.easelian.com/devices), select your device and turn on **Allow remote browser access on this device** under **Device overview**. The Agent must support the browser and allow it locally. Refresh the tool list or reconnect after a change.
 
-An `open` step in `browser_do` starts an isolated temporary browser session when
-needed. Name controls by their label and read the page when you need more
+An `open` step in `browser_do` uses a temporary profile by default. On supported
+Linux x86_64 builds with local permission, `profile` can retain login state.
+List saved profiles with `browser_read` and `what: "profiles"`. Use
+`delete_profile` only with explicit authorization for the unused profile.
+A fresh `browser_see` screenshot permits one coordinate action on a canvas
+or closed component while the view stays unchanged. Name controls by their label and read the page when you need more
 context. Screenshots can include sensitive page data. For login or another
 human-only step, pause with `browser_do` and give the user the authenticated RDH
 link returned by the tool. Wait for handback before resuming.
