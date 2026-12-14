@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = Path("plugins/remote-device-hub")
-SKILL = PLUGIN / "skills/remote-device-operations"
+SKILL = PLUGIN / "skills/rdh"
 FILES = [
     Path("README.md"),
     Path("LICENSE"),
