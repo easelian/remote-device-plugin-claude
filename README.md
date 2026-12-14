@@ -69,7 +69,7 @@ administrator to allow the plugin or MCP service.
 Start with this request:
 
 ```text
-/remote-device-hub:remote-device-operations List my authorized remote devices.
+/remote-device-hub:rdh List my authorized remote devices.
 ```
 
 A partial device list can be empty. Check `complete` and `connection_status`.

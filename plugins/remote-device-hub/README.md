@@ -41,7 +41,7 @@ a device. Claude manages OAuth credentials; the plugin contains none.
 
 ## Example tasks
 
-In Claude Code, invoke `/remote-device-hub:remote-device-operations` with a task,
+In Claude Code, invoke `/remote-device-hub:rdh` with a task,
 or describe your task naturally:
 
 - List my authorized devices and show which ones are online.
