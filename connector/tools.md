@@ -18,10 +18,11 @@ account authorization or device permissions.
 | Browse files | `list_directory`, `file_info`, `read_file`, `read_file_chunk`, `read_multiple_files` | Named roots and relative paths; bounded reads and pagination |
 | Search files | `search_files`, `start_search`, `get_search_results`, `list_searches`, `stop_search` | Literal search or managed asynchronous search; preserve task IDs and offsets |
 | Change files | `write_file`, `edit_file`, `make_directory`, `move_file` | Write permission, create-only checks, current whole-file hashes for edits, destination checks for moves |
+| Use local MCP services | `list_mcp_servers`, `list_mcp_tools`, `call_mcp_tool` | Owner only. The Agent lists configured services and allowed tools. Check the schema and obtain authorization before calling a tool. |
 | Run processes | `start_process`, `read_process`, `list_processes`, `write_process_stdin`, `terminate_process` | Shell permission; explicit job IDs; verify output and terminal status |
 | Inspect browser state (off by default) | `browser_read`, `browser_see`, `browser_files` | Sessions, tabs, page text, diagnostics, screenshots, downloads and upload approvals |
 | Operate a browser (off by default) | `browser_do` | Run ordered steps to open a page, interact, hand control to a person, or close the session |
-| Recover an operation | `prepare_operation`, `get_operation_status`, `list_operations`, `get_call_status`, `list_calls` | Reserve an ID when needed before dispatch. The Server automatically reserves one for `browser_do` |
+| Recover an operation | `prepare_operation`, `get_operation_status`, `list_operations`, `get_call_status`, `list_calls` | Keep the returned ID for supported changes. Reserve one in advance when needed. |
 | Check account allowance | `get_billing_status` | Read entitlement and quota information; no checkout or payment operation |
 
 ## Availability and sharing
@@ -71,9 +72,9 @@ downloads on the files page.
 
 ## Uncertain results
 
-Reserve an operation receipt for supported important changes. After a lost
-response, use the original operation, call, process, or session identifier to
-check what happened. Receipts contain status and limited summaries, not a full
+Call supported tools directly and save the returned operation ID. Reserve an ID
+first if you need it even when the initial response is lost. Without an ID, check
+`list_operations` and verify the resulting state before taking further action. Receipts contain status and limited summaries, not a full
 copy of every output. An `unknown` result must remain unknown until independent
 inspection establishes the outcome. Never blindly replay a command, page
 submission, or one-use upload grant.
