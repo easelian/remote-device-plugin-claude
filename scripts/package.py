@@ -29,7 +29,8 @@ FILES = [
     PLUGIN / "README.md",
     PLUGIN / "assets/icon.png",
     SKILL / "SKILL.md",
-    *(SKILL / "references" / f"{name}.md" for name in ("files", "processes", "browser", "recovery")),
+    *(SKILL / "references" / f"{name}.md" for name in (
+        "devices", "files", "processes", "browser", "local-mcp", "recovery")),
 ]
 
 

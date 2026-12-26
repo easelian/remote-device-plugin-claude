@@ -73,8 +73,8 @@ Start with this request:
 ```
 
 A partial device list can be empty. Check `complete` and `connection_status`.
-After selecting an online device, ask for its
-roots, permissions, and capabilities through `device_info` before starting a task.
+Answer presence questions from the list. Before operating on a device, select a
+unique online target and use `device_info` for its roots, permissions and limits.
 
 ### claude.ai and Cowork
 

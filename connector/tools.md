@@ -2,19 +2,21 @@
 
 The Connector discovers tools from the live MCP server. This guide groups the
 public tool names by task; it is not an executable schema or a promise that every
-device enables every tool. Read the current schemas and call `device_info` for
-the selected device before operating it.
+device enables every tool. Start with `list_devices` without arguments. Answer
+presence questions from the list. Before operating on a device, select a unique
+online target and use its ID with `device_info` to verify permissions, roots and
+limits. Never treat the directory as an authorization check. Stop on denial.
 
 Each row below groups several MCP tools; the Connector itself is the single MCP
 service. Every advertised tool has its own title, description, input schema,
-and permission hints. Tools that change state carry `destructiveHint: true`,
-including creating a directory, starting a managed search, or reserving an
-operation receipt. These hints support client confirmation and do not replace
-account authorization or device permissions.
+and permission hints. Check `readOnlyHint` separately from `destructiveHint`:
+creating a directory and reserving a receipt are not read-only even though
+neither is marked destructive. Listing local tools can launch a service.
+Hints never replace account authorization, host approval or device permissions.
 
 | Task | Tools | Behavior and limits |
 | --- | --- | --- |
-| Discover devices | `list_devices`, `device_info` | Account-scoped devices, roots, permissions, and capabilities; an empty list is valid |
+| Discover devices | `list_devices`, `device_info` | The list gives identity, role, status and available OS/version. Only the selected device's details give permissions, roots and limits. |
 | Browse files | `list_directory`, `file_info`, `read_file`, `read_file_chunk`, `read_multiple_files` | Named roots and relative paths; bounded reads and pagination |
 | Search files | `search_files`, `start_search`, `get_search_results`, `list_searches`, `stop_search` | Literal search or managed asynchronous search; preserve task IDs and offsets |
 | Change files | `write_file`, `edit_file`, `make_directory`, `move_file` | Write permission, create-only checks, current whole-file hashes for edits, destination checks for moves |
@@ -46,8 +48,11 @@ hash. Read back the result before reporting success.
 Commands run with the Agent's operating-system account permissions. The selected
 working directory and file roots do not confine shell commands. A denied file
 operation must not be bypassed through a command. Track the `job_id` returned by
-`start_process`; a job ID alone is not evidence of completion. The file tool set
-does not include a general delete-file tool.
+`start_process`; a job ID alone is not evidence of completion. If it already
+exited with a known exit code, no pending cleanup and complete output (from zero,
+under 32768 characters, no loss or truncation), do not read it again. Otherwise
+use `read_process` with `next_offset` for progress or more output. The file tool
+set does not include a general delete-file tool.
 
 ## Browser boundaries
 
