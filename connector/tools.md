@@ -29,7 +29,7 @@ Hints never replace account authorization, host approval or device permissions.
 
 ## Availability and sharing
 
-Check `complete` and `unavailable_cells` before interpreting a missing device.
+Check `complete` before interpreting a missing device.
 `connection_status: "unknown"` means the current state is unconfirmed. Older
 servers may provide only `online`. On an online device, `agent_version` is the
 reported release and `online_update_status` describes console support only.
